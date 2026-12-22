@@ -154,12 +154,18 @@ export default function HeroSection() {
         >
           {/* Hero Image Full Size */}
           <div className="w-full mx-auto mb-8 flex justify-center">
-            <img 
-              src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-18-2026-11_45_13-PM.png"
-              alt="Pemeriksaan Defect Rumah"
-              referrerPolicy="no-referrer"
-              className="w-full h-auto object-contain block mx-auto max-w-full md:max-w-4xl lg:max-w-5xl"
-            />
+            <picture className="w-full flex justify-center">
+              <source
+                media="(min-width: 768px)"
+                srcSet="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/12/Gemini_Generated_Image_6f9ad65d39e366d4-scaled.jpeg"
+              />
+              <img 
+                src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-18-2026-11_45_13-PM.png"
+                alt="Pemeriksaan Defect Rumah"
+                referrerPolicy="no-referrer"
+                className="w-full h-auto object-contain block mx-auto max-w-full md:max-w-5xl lg:max-w-7xl"
+              />
+            </picture>
           </div>
 
           {/* Buttons */}
