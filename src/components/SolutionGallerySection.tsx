@@ -1,5 +1,7 @@
 import { motion } from 'motion/react';
 import { Shield, BookOpen, CheckCircle2 } from 'lucide-react';
+import { ResilientImage } from './ResilientImage';
+import { IMAGE_ASSETS } from '../lib/imageAssets';
 
 export default function SolutionGallerySection() {
   return (
@@ -50,10 +52,12 @@ export default function SolutionGallerySection() {
             transition={{ duration: 0.6 }}
             className="relative"
           >
-            <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl shadow-blue-600/5">
-              <img 
-                src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
-                alt="Pemeriksaan Bangunan Profesional" 
+            <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl shadow-blue-600/5 bg-slate-200">
+              <ResilientImage
+                asset={IMAGE_ASSETS.solutionGallery}
+                priority="lazy"
+                fallbackTone="light"
+                pictureClassName="block w-full h-full"
                 className="w-full h-full object-cover"
               />
             </div>

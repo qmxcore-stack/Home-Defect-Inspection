@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ArrowRight } from 'lucide-react';
+import { ResilientImage } from './ResilientImage';
+import { IMAGE_ASSETS } from '../lib/imageAssets';
 
 export default function NewsletterPopup() {
   const [isOpen, setIsOpen] = useState(false);
@@ -9,6 +11,11 @@ export default function NewsletterPopup() {
     // Tunjuk popup selepas 3 saat halaman dimuatkan
     const hasSeenPopup = sessionStorage.getItem('hasSeenDefectPopup');
     if (!hasSeenPopup) {
+      // Warm up optimized popup image in background so it renders immediately when modal opens
+      const preloader = new window.Image();
+      preloader.decoding = 'async';
+      preloader.src = IMAGE_ASSETS.popupDefect.webp;
+
       const timer = setTimeout(() => {
         setIsOpen(true);
       }, 3000);
@@ -42,12 +49,14 @@ export default function NewsletterPopup() {
             
             {/* Bahagian Gambar */}
             <div className="w-full sm:w-2/5 h-48 sm:h-auto relative bg-slate-100 flex-shrink-0">
-              <img 
-                src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/ChatGPT-Image-Aug-20-2026-11_39_12-PM.png" 
-                alt="Rumah Rosak Teruk" 
-                className="absolute inset-0 w-full h-full object-cover"
+              <ResilientImage
+                asset={IMAGE_ASSETS.popupDefect}
+                priority="eager"
+                fallbackTone="light"
+                pictureClassName="block absolute inset-0 w-full h-full"
+                className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent sm:hidden"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent sm:hidden pointer-events-none"></div>
             </div>
             
             {/* Bahagian Kandungan */}

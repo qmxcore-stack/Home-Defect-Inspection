@@ -17,6 +17,8 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { useState } from 'react';
+import { ResilientImage, ResilientResponsivePicture } from './ResilientImage';
+import { IMAGE_ASSETS } from '../lib/imageAssets';
 
 export default function HeroSection() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -26,9 +28,11 @@ export default function HeroSection() {
       {/* Navigation */}
       <nav className="relative z-20 px-6 py-6 mx-auto max-w-7xl w-full flex items-center justify-between">
         <a href="#" className="flex items-center shrink-0">
-          <img 
-            src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/ChatGPT-Image-Aug-17-2026-04_08_13-PM-1-scaled.png" 
-            alt="Home Defect Inspection Logo" 
+          <ResilientImage
+            asset={IMAGE_ASSETS.logo}
+            priority="high"
+            fallbackTone="dark"
+            pictureClassName="inline-flex items-center"
             className="h-8 md:h-10 w-auto"
           />
         </a>
@@ -82,7 +86,14 @@ export default function HeroSection() {
           >
              {/* Header */}
              <div className="flex justify-between items-center px-6 py-6 max-w-7xl mx-auto w-full shrink-0">
-                <img src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/ChatGPT-Image-Aug-17-2026-04_08_13-PM-1-scaled.png" alt="Logo" className="h-10 w-auto" />
+                <ResilientImage
+                  asset={IMAGE_ASSETS.logo}
+                  alt="Logo"
+                  priority="eager"
+                  fallbackTone="dark"
+                  pictureClassName="inline-flex items-center"
+                  className="h-10 w-auto"
+                />
                 <button 
                   onClick={() => setIsMenuOpen(false)}
                   className="bg-blue-950/50 border border-blue-500/30 hover:bg-blue-900/50 p-3 rounded-xl text-white backdrop-blur-md transition-all shadow-[0_0_15px_rgba(59,130,246,0.2)]"
@@ -154,18 +165,15 @@ export default function HeroSection() {
         >
           {/* Hero Image Full Size */}
           <div className="w-full mx-auto mb-8 flex justify-center">
-            <picture className="w-full flex justify-center">
-              <source
-                media="(min-width: 768px)"
-                srcSet="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/12/Gemini_Generated_Image_6f9ad65d39e366d4-scaled.jpeg"
-              />
-              <img 
-                src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-18-2026-11_45_13-PM.png"
-                alt="Pemeriksaan Defect Rumah"
-                referrerPolicy="no-referrer"
-                className="w-full h-auto object-contain block mx-auto max-w-full md:max-w-5xl lg:max-w-7xl"
-              />
-            </picture>
+            <ResilientResponsivePicture
+              desktopAsset={IMAGE_ASSETS.heroDesktop}
+              mobileAsset={IMAGE_ASSETS.heroMobile}
+              desktopMedia="(min-width: 768px)"
+              priority="high"
+              fallbackTone="dark"
+              pictureClassName="w-full flex justify-center"
+              className="w-full h-auto object-contain block mx-auto max-w-full md:max-w-5xl lg:max-w-7xl"
+            />
           </div>
 
           {/* Buttons */}
@@ -221,25 +229,49 @@ export default function HeroSection() {
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 w-full">
             <div className="flex flex-col items-center justify-center text-center gap-3">
-              <img src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/logo-ssm.png" alt="SSM Logo" className="h-10 object-contain" />
+              <ResilientImage
+                asset={IMAGE_ASSETS.logoSsm}
+                priority="eager"
+                fallbackTone="light"
+                pictureClassName="inline-flex items-center justify-center"
+                className="h-10 w-auto object-contain"
+              />
               <p className="text-[9px] uppercase font-bold text-slate-500 leading-tight">Berdaftar Dengan<br/>SSM</p>
             </div>
             
             <div className="flex flex-col items-center justify-center text-center gap-3 relative">
               <div className="hidden md:block absolute -left-4 top-1/4 bottom-1/4 w-px bg-slate-200"></div>
-              <img src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/Ministry-Of-Finance-Malaysia-Logo-Vector.svg-.png" alt="MOF Logo" className="h-12 object-contain" />
+              <ResilientImage
+                asset={IMAGE_ASSETS.logoMof}
+                priority="eager"
+                fallbackTone="light"
+                pictureClassName="inline-flex items-center justify-center"
+                className="h-12 w-auto object-contain"
+              />
               <p className="text-[9px] uppercase font-bold text-slate-500 leading-tight">Berdaftar Dengan<br/>Kementerian Kewangan<br/>Malaysia (MOF)</p>
             </div>
             
             <div className="flex flex-col items-center justify-center text-center gap-3 relative">
               <div className="hidden md:block absolute -left-4 top-1/4 bottom-1/4 w-px bg-slate-200"></div>
-              <img src="https://th.bing.com/th?q=Royal+Institution+of+Surveyors+Malaysia+Logo.png" alt="RISM Logo" className="h-16 object-contain" />
+              <ResilientImage
+                asset={IMAGE_ASSETS.logoRism}
+                priority="eager"
+                fallbackTone="light"
+                pictureClassName="inline-flex items-center justify-center"
+                className="h-16 w-auto object-contain"
+              />
               <p className="text-[9px] uppercase font-bold text-slate-500 leading-tight">Ahli RISM<br/>(Building Surveying<br/>Division)</p>
             </div>
             
             <div className="flex flex-col items-center justify-center text-center gap-3 relative">
               <div className="hidden md:block absolute -left-4 top-1/4 bottom-1/4 w-px bg-slate-200"></div>
-              <img src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/Untitled-17-August-2026-at-19.35.35-scaled.png" alt="CIS 7 & QLASSIC Logo" className="h-10 object-contain" />
+              <ResilientImage
+                asset={IMAGE_ASSETS.logoCis7}
+                priority="eager"
+                fallbackTone="light"
+                pictureClassName="inline-flex items-center justify-center"
+                className="h-10 w-auto object-contain"
+              />
               <p className="text-[9px] uppercase font-bold text-slate-500 leading-tight">Mengikut Garis Panduan<br/>CIS 7 & QLASSIC</p>
             </div>
           </div>

@@ -43,7 +43,7 @@ function CircleDollarSignIcon(props: any) {
 export default function ProblemSection() {
   return (
     <section className="py-24 bg-slate-900 text-white relative">
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10"></div>
+      <div className="absolute inset-0 bg-[url('/images/carbon-fibre.png')] opacity-10"></div>
       
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="flex flex-col lg:flex-row gap-16 items-center">
